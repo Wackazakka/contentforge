@@ -143,7 +143,7 @@ export default async function handler(req) {
         const openaiRes = await fetch('https://api.openai.com/v1/images/generations', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${OPENAI_API_KEY}` },
-          body: JSON.stringify({ model: 'gpt-image-1', prompt, n: 1, size: '1024x1024', quality: 'high' }),
+          body: JSON.stringify({ model: 'gpt-image-2', output_format: 'png', prompt, n: 1, size: '1024x1024', quality: 'high' }),
         })
         if (!openaiRes.ok) {
           lastErr = `${openaiRes.status} ${(await openaiRes.text()).slice(0, 200)}`

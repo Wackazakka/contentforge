@@ -29,7 +29,7 @@ interface GenerateImageRequest {
   character?: string
   draftId?: string
   // Ropert (5/9): kundens eget foto som utgangspunkt for en tegning i samme
-  // stil — images/edits med input_fidelity=high beholder trekkene.
+  // stil — images/edits beholder trekkene omtrent (gpt-image-2 har ikke input_fidelity).
   referenceImageUrl?: string
 }
 
@@ -59,10 +59,10 @@ async function generateImageBuffer(topic: string, imageSize: string = '1024x1024
       Authorization: 'Bearer ' + (OPENAI_API_KEY || ''),
     },
     body: JSON.stringify({
-      // gpt-image-1 ble fjernet fra API-et 23.10.2026 («does not exist»). 1.5 er
-      // drop-in (samme parametre, png, input_fidelity) og lever til 1.12.2026;
-      // gpt-image-2 krever egen stiltest (dropper input_fidelity, webp som standard).
-      model: 'gpt-image-1.5',
+      // gpt-image-1 ble fjernet 23.10.2026 og 1.5 i desember 2026 («does not exist»).
+      // gpt-image-2 godtar ikke input_fidelity og gir webp som standard, derfor output_format png.
+      model: 'gpt-image-2',
+      output_format: 'png',
       prompt: (() => {
         const styleGuide = (imageStyle && VIDEO_STYLE_PROMPTS[imageStyle])
           ? VIDEO_STYLE_PROMPTS[imageStyle]
@@ -111,12 +111,12 @@ async function editImageBuffer(topic: string, referenceImageUrl: string, imageSi
   const styleGuide = (imageStyle && VIDEO_STYLE_PROMPTS[imageStyle]) ? VIDEO_STYLE_PROMPTS[imageStyle] : VIDEO_STYLE_PROMPTS.papercut
   const prompt = styleGuide + ' Redraw the person in the reference photo as a stylised figure in exactly this style: keep their recognisable features (hair colour and style, glasses, face shape, skin tone, clothing colours) but rendered as flat layered paper with simplified features — an illustration, never a photograph. Scene: ' + topic + ' No text, letters, words, or typography in the image.'
   const fd = new FormData()
-  fd.append('model', 'gpt-image-1.5')
+  fd.append('model', 'gpt-image-2')
+  fd.append('output_format', 'png')
   fd.append('image', new Blob([ab], { type: ct }), ct.includes('png') ? 'reference.png' : ct.includes('webp') ? 'reference.webp' : 'reference.jpg')
   fd.append('prompt', prompt)
   fd.append('size', imageSize)
   fd.append('quality', 'low')
-  fd.append('input_fidelity', 'high')
   fd.append('n', '1')
   console.log('[generateImage] Calling gpt-image-1 edits (reference photo) for: ' + topic)
   const response = await fetch('https://api.openai.com/v1/images/edits', {

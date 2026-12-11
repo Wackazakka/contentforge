@@ -428,7 +428,7 @@ const GPT_IMAGE_SIZES = {
 async function generateImage(prompt, outputPath, apiKey, format = '9:16', r2UploadInfo = null) {
   if (!prompt) throw new Error('generateImage: prompt is required')
   const size = GPT_IMAGE_SIZES[format] || '1024x1536'
-  console.log(`[job-queue] gpt-image-1 (${size}): "${prompt.substring(0, 60)}..."`)
+  console.log(`[job-queue] gpt-image-2 (${size}): "${prompt.substring(0, 60)}..."`)
 
   const response = await fetch('https://api.openai.com/v1/images/generations', {
     method: 'POST',
@@ -437,7 +437,8 @@ async function generateImage(prompt, outputPath, apiKey, format = '9:16', r2Uplo
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: 'gpt-image-1.5', // gpt-image-1 fjernet fra API-et 23.10.2026 (deploy: /root/deploy-contentforge.sh)
+      model: 'gpt-image-2', // gpt-image-1 fjernet 23.10.2026, gpt-image-1.5 fjernet 12/2026 (deploy: /root/deploy-contentforge.sh)
+      output_format: 'png', // gpt-image-2 gir webp som standard; fila lagres som .png
       prompt,
       n: 1,
       size,

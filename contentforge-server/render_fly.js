@@ -112,7 +112,7 @@ async function launchMachine(jobId) {
   const token = process.env.FLY_API_TOKEN
   const app = process.env.FLY_APP_NAME || 'cf-render'
   const image = process.env.RENDER_IMAGE || 'ghcr.io/wackazakka/cf-render-remote:latest'
-  const region = process.env.FLY_REGION || 'ams'
+  const region = process.env.FLY_REGION || 'fra'
   if (!token) throw new Error('FLY_API_TOKEN mangler — kan ikke starte Fly-maskin')
 
   // Nettfeil og 5xx/429 proeves igjen (Astrid 3/11: ett «fetch failed» mot
