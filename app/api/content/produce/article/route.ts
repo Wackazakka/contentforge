@@ -159,7 +159,8 @@ async function generateAndSaveImage(articleId: string, topic: string, productId:
       Authorization: `Bearer ${OPENAI_API_KEY}`,
     },
     body: JSON.stringify({
-      model: 'gpt-image-1.5', // gpt-image-1 fjernet 23.10.2026; se generate-image/route.ts
+      model: 'gpt-image-2', // gpt-image-1 og 1.5 fjernet; se generate-image/route.ts
+      output_format: 'png',
       prompt:
         `Create a clean editorial illustration for an article about: ${topic}. ` +
         'Style: modern digital illustration with bold colors and clean lines. ' +
